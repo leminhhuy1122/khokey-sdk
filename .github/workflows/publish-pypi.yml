@@ -40,7 +40,7 @@ jobs:
           python -m twine check --strict dist/*.whl dist/*.tar.gz
           python -m pip install --no-deps dist/*.whl
           python -I -c "from khokey import BindingConfig, KhoKeyClient"
-          npm publish --dry-run --ignore-scripts dist/*.tgz
+          npm publish --dry-run --ignore-scripts ./dist/*.tgz
           php -l php/KhoKey.php
           composer validate --strict --no-check-lock
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -84,7 +84,7 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - run: npm publish dist/*.tgz --ignore-scripts --access public --provenance
+      - run: npm publish ./dist/*.tgz --ignore-scripts --access public --provenance
   nuget:
     needs: build
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
