@@ -40,7 +40,12 @@ jobs:
           python -m twine check --strict dist/*.whl dist/*.tar.gz
           python -m pip install --no-deps dist/*.whl
           python -I -c "from khokey import BindingConfig, KhoKeyClient"
-          npm publish --dry-run --ignore-scripts ./dist/*.tgz
+          mkdir smoke
+          (cd smoke && npm install --ignore-scripts --no-audit --no-fund ../dist/*.tgz &&
+            node --input-type=module -e "import { KhoKey } from 'khokey-sdk'; import { createLicenseGate } from 'khokey-sdk/electron'")
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            npm publish --dry-run --ignore-scripts ./dist/*.tgz
+          fi
           php -l php/KhoKey.php
           composer validate --strict --no-check-lock
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
