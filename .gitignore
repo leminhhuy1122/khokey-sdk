@@ -20,3 +20,10 @@
 !/node/example.mjs
 !/node/offline-demo.test.mjs
 !/node/electron-main.mjs
+!/node/package.json
+!/python/pyproject.toml
+!/php/composer.json
+!/dotnet/package/
+!/dotnet/package/KhoKey.Sdk.csproj
+!/release.py
+!/RELEASE.md

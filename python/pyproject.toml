@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "khokey-sdk"
+version = "0.1.0rc1"
+description = "KHO KEY runtime licensing client"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+offline = ["cryptography"]
+
+[project.urls]
+Repository = "https://github.com/leminhhuy1122/khokey-sdk"
+
+[tool.setuptools]
+py-modules = ["khokey"]

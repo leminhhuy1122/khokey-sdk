@@ -1,0 +1,12 @@
+{
+  "name": "khokey-sdk",
+  "version": "0.1.0-rc.1",
+  "description": "KHO KEY runtime licensing client for Node.js and Electron main processes",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "exports": { ".": "./khokey.mjs", "./electron": "./electron-main.mjs" },
+  "files": ["khokey.mjs", "electron-main.mjs"],
+  "scripts": { "test": "node --test offline-demo.test.mjs" },
+  "repository": "github:leminhhuy1122/khokey-sdk",
+  "license": "UNLICENSED"
+}
