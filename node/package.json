@@ -1,6 +1,6 @@
 {
   "name": "khokey-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "KHO KEY runtime licensing client for Node.js and Electron main processes",
   "type": "module",
   "engines": {

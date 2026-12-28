@@ -6,6 +6,17 @@ Add license activation, device limits and feature checks to a desktop app, CLI o
 
 The [MIT license](LICENSE) covers the SDKs and examples. KHO KEY service terms apply separately.
 
+## 0.1.1 upgrade example
+
+The runtime source is unchanged from 0.1.0. Keep the same product code, device fingerprint, installation ID and secure session store. Validate the existing session after updating. Do not activate again just because the SDK version changed.
+
+Test the installed PHP package without contacting the license API. Run these commands in an empty directory with PHP 8.1+, cURL and Composer.
+
+```sh
+composer require khokey/sdk:0.1.1
+php -r "require 'vendor/autoload.php'; exit(class_exists('KhoKey') ? 0 : 1);"
+```
+
 ## Install the official SDK
 
 | SDK | Command |

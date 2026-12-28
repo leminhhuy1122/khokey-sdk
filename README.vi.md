@@ -6,6 +6,17 @@ Tích hợp kích hoạt license, kiểm tra thiết bị và quyền tính năn
 
 Giấy phép [MIT](LICENSE) áp dụng cho SDK và mã mẫu. Dịch vụ KHO KEY có chính sách sử dụng riêng.
 
+## Ví dụ nâng cấp lên 0.1.1
+
+Mã chạy của SDK giữ nguyên từ bản 0.1.0. Giữ nguyên mã sản phẩm, dấu vân tay thiết bị, ID bản cài và nơi lưu phiên bảo mật. Sau khi nâng cấp, hãy xác thực phiên hiện có. Đổi phiên bản SDK không yêu cầu kích hoạt lại.
+
+Chạy hai lệnh sau trong thư mục trống có PHP 8.1+, cURL và Composer để kiểm tra gói PHP mà không gọi API bản quyền.
+
+```sh
+composer require khokey/sdk:0.1.1
+php -r "require 'vendor/autoload.php'; exit(class_exists('KhoKey') ? 0 : 1);"
+```
+
 ## Cài đặt SDK chính thức
 
 | SDK | Lệnh cài đặt |

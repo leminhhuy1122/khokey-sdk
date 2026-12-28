@@ -6,6 +6,11 @@ Activate software licenses, verify device access and check feature entitlements.
 dotnet add package KhoKey.Sdk
 ```
 
+## Upgrading from 0.1.0
+
+Version 0.1.1 updates documentation and packaging. To test this exact version in a separate project, run `dotnet add package KhoKey.Sdk --version 0.1.1`.
+Keep your existing product code, installation ID and stored session. An SDK update alone does not require a new activation.
+
 ## First activation
 
 Supply your public product code, stable device ID, installation UUID and a test key at runtime. This snippet assumes a project without account or domain binding. Activation uses a device slot.
