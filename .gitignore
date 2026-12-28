@@ -27,3 +27,14 @@
 !/dotnet/package/KhoKey.Sdk.csproj
 !/release.py
 !/RELEASE.md
+
+!/LICENSE
+!/composer.json
+!/node/README.md
+!/node/LICENSE
+!/python/README.md
+!/python/LICENSE
+!/dotnet/package/README.md
+!/.github/
+!/.github/workflows/
+!/.github/workflows/publish-pypi.yml

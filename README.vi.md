@@ -4,6 +4,8 @@
 
 Tích hợp kích hoạt license, kiểm tra thiết bị và quyền tính năng vào phần mềm. Kho này chứa mã phía ứng dụng khách. Việc tạo key thực hiện trong trang quản lý.
 
+Giấy phép [MIT](LICENSE) áp dụng cho SDK và mã mẫu. Dịch vụ KHO KEY có chính sách sử dụng riêng.
+
 ## Chạy thử ngay với Node.js 20 trở lên
 
 Từ thư mục gốc, chạy lệnh sau.

@@ -2,7 +2,11 @@
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <PackageId>KhoKey.Sdk</PackageId>
-    <Version>0.1.0-rc.1</Version>
+    <Version>0.1.0</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>khokey;licensing;license-key</PackageTags>
+    <PackageProjectUrl>https://khokey.xyz/en/api/docs</PackageProjectUrl>
     <Authors>KHO KEY</Authors>
     <Description>KHO KEY runtime licensing client for .NET 8</Description>
     <RepositoryUrl>https://github.com/leminhhuy1122/khokey-sdk</RepositoryUrl>
@@ -11,6 +15,8 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
     <Compile Include="../KhoKey.cs" />
     <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
   </ItemGroup>

@@ -10,8 +10,9 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "0.1.0-rc.1"
+VERSION = "0.1.0"
 FILES = """
+LICENSE composer.json node/LICENSE python/LICENSE node/README.md python/README.md dotnet/package/README.md
 README.md README.vi.md SECURITY.md config.example.json
 node/package.json node/khokey.mjs node/electron-main.mjs node/example.mjs node/offline-demo.test.mjs
 python/khokey.py python/example.py python/pyproject.toml
@@ -28,6 +29,9 @@ def build(stage, out):
         target = stage / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
+    for language in ("node", "python"):
+        if (stage / language / "LICENSE").read_bytes() != (stage / "LICENSE").read_bytes():
+            raise ValueError("Mismatched SDK license")
     if json.loads((stage / "config.example.json").read_text()) != dict(
         productCode="YOUR_PRODUCT_CODE", requireAccountId=False, requireDomainMatch=False
     ):
@@ -36,6 +40,7 @@ def build(stage, out):
         for name in FILES:
             archive.write(stage / name, name)
     with zipfile.ZipFile(out / f"khokey-php-{VERSION}.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.write(stage / "LICENSE", "LICENSE")
         for name in ("KhoKey.php", "composer.json"):
             archive.write(stage / "php" / name, name)
     subprocess.run(["node", "--test", "node/offline-demo.test.mjs"], cwd=stage, check=True)
@@ -45,9 +50,9 @@ def build(stage, out):
                     "--no-deps", "--no-index", "--wheel-dir", out], cwd=stage, check=True)
     subprocess.run(["dotnet", "pack", "dotnet/package/KhoKey.Sdk.csproj", "-o", out], cwd=stage, check=True)
     with tarfile.open(out / f"khokey-sdk-{VERSION}.tgz") as package:
-        if sorted(package.getnames()) != ["package/electron-main.mjs", "package/khokey.mjs", "package/package.json"]:
+        if sorted(package.getnames()) != ["package/LICENSE", "package/README.md", "package/electron-main.mjs", "package/khokey.mjs", "package/package.json"]:
             raise ValueError("Unexpected npm contents")
-    with zipfile.ZipFile(out / "khokey_sdk-0.1.0rc1-py3-none-any.whl") as wheel:
+    with zipfile.ZipFile(out / "khokey_sdk-0.1.0-py3-none-any.whl") as wheel:
         if [n for n in wheel.namelist() if ".dist-info/" not in n] != ["khokey.py"]:
             raise ValueError("Unexpected wheel contents")
     with zipfile.ZipFile(out / f"KhoKey.Sdk.{VERSION}.nupkg") as nuget:

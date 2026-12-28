@@ -4,6 +4,8 @@
 
 Add license activation, device limits and feature checks to a desktop app, CLI or server. Choose one client below. These examples call the public KHO KEY runtime API. They cannot issue licenses or manage a developer account.
 
+The [MIT license](LICENSE) covers the SDKs and examples. KHO KEY service terms apply separately.
+
 ## Try the Electron flow without an account
 
 With Node.js 20 or later, run this from the repository root.

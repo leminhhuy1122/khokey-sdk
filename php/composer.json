@@ -2,7 +2,7 @@
   "name": "khokey/sdk",
   "description": "KHO KEY runtime licensing client for PHP",
   "type": "library",
-  "license": "proprietary",
+  "license": "MIT",
   "require": { "php": ">=8.1", "ext-curl": "*" },
   "suggest": { "ext-sodium": "Required for encrypted session storage" },
   "autoload": { "classmap": ["KhoKey.php"] },

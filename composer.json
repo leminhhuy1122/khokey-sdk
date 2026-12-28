@@ -1,0 +1,34 @@
+{
+  "name": "khokey/sdk",
+  "description": "KHO KEY runtime licensing client for PHP",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*"
+  },
+  "suggest": {
+    "ext-sodium": "Required for encrypted session storage"
+  },
+  "autoload": {
+    "classmap": [
+      "php/KhoKey.php"
+    ]
+  },
+  "archive": {
+    "exclude": [
+      "/.github",
+      "/dotnet",
+      "/node",
+      "/python",
+      "/php/example.php",
+      "/php/composer.json",
+      "/release.py",
+      "/artifacts",
+      "/vendor",
+      "/config.example.json",
+      "/RELEASE.md"
+    ]
+  },
+  "homepage": "https://khokey.xyz"
+}
