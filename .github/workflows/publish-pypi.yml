@@ -1,39 +1,110 @@
-name: Publish Python SDK
+name: Verify and publish SDKs
 on:
+  push:
+    branches: [main]
+    tags: ['v*']
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: sdk-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
-      - run: |
-          python -m pip install build twine
-          python -m build --outdir dist python
-          python -m twine check --strict dist/*
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: '8.0.x'
+      - name: Verify tag and build reviewed files
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+            test "$GITHUB_REF_NAME" = "v$(python -c 'from release import VERSION; print(VERSION)')"
+          fi
+          python -m pip install 'setuptools>=77' wheel build twine
+          python release.py
+          mkdir dist
+          cp artifacts/*/*.{whl,tar.gz,nupkg,tgz} dist/
+          python -m twine check --strict dist/*.whl dist/*.tar.gz
           python -m pip install --no-deps dist/*.whl
           python -I -c "from khokey import BindingConfig, KhoKeyClient"
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+          npm publish --dry-run --ignore-scripts dist/*.tgz
+          php -l php/KhoKey.php
+          composer validate --strict --no-check-lock
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: python-dist
+          name: sdk-dist
           path: dist/
           if-no-files-found: error
-  publish:
+  pypi:
     needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
     environment: pypi
     runs-on: ubuntu-latest
     permissions:
       id-token: write
+      contents: read
     steps:
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
         with:
-          name: python-dist
+          name: sdk-dist
           path: dist/
-      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+      - run: |
+          mkdir python-dist
+          cp dist/*.whl dist/*.tar.gz python-dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: python-dist/
+  npm:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
+    environment: npm
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: sdk-dist
+          path: dist/
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm publish dist/*.tgz --ignore-scripts --access public --provenance
+  nuget:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
+    environment: nuget
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: sdk-dist
+          path: dist/
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: '8.0.x'
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841
+        id: login
+        with:
+          user: HuyHunter
+      - run: dotnet nuget push dist/*.nupkg --source https://api.nuget.org/v3/index.json --api-key "$NUGET_KEY"
+        env:
+          NUGET_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}

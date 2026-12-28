@@ -6,6 +6,15 @@ Add license activation, device limits and feature checks to a desktop app, CLI o
 
 The [MIT license](LICENSE) covers the SDKs and examples. KHO KEY service terms apply separately.
 
+## Install the official SDK
+
+| SDK | Command |
+| --- | --- |
+| [Node.js / Electron](https://www.npmjs.com/package/khokey-sdk) | `npm install khokey-sdk` |
+| [Python](https://pypi.org/project/khokey-sdk/) | `python -m pip install khokey-sdk` |
+| [C#](https://www.nuget.org/packages/KhoKey.Sdk/) | `dotnet add package KhoKey.Sdk` |
+| [PHP](https://packagist.org/packages/khokey/sdk) | `composer require khokey/sdk` |
+
 ## Try the Electron flow without an account
 
 With Node.js 20 or later, run this from the repository root.

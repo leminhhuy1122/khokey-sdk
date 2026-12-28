@@ -10,7 +10,16 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "0.1.0"
+import re
+import xml.etree.ElementTree as ET
+
+VERSION = json.loads((ROOT / "node/package.json").read_text())["version"]
+if not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", VERSION):
+    raise ValueError("Expected a stable X.Y.Z version")
+if ET.parse(ROOT / "dotnet/package/KhoKey.Sdk.csproj").findtext(".//Version") != VERSION:
+    raise ValueError("NuGet version mismatch")
+if f'version = "{VERSION}"' not in (ROOT / "python/pyproject.toml").read_text().splitlines():
+    raise ValueError("Python version mismatch")
 FILES = """
 LICENSE composer.json node/LICENSE python/LICENSE node/README.md python/README.md dotnet/package/README.md
 README.md README.vi.md SECURITY.md config.example.json
@@ -48,11 +57,13 @@ def build(stage, out):
                    cwd=stage / "node", check=True)
     subprocess.run([sys.executable, "-m", "pip", "wheel", "./python", "--no-build-isolation",
                     "--no-deps", "--no-index", "--wheel-dir", out], cwd=stage, check=True)
+    subprocess.run([sys.executable, "-m", "build", "--sdist", "--no-isolation",
+                    "--outdir", out, "python"], cwd=stage, check=True)
     subprocess.run(["dotnet", "pack", "dotnet/package/KhoKey.Sdk.csproj", "-o", out], cwd=stage, check=True)
     with tarfile.open(out / f"khokey-sdk-{VERSION}.tgz") as package:
         if sorted(package.getnames()) != ["package/LICENSE", "package/README.md", "package/electron-main.mjs", "package/khokey.mjs", "package/package.json"]:
             raise ValueError("Unexpected npm contents")
-    with zipfile.ZipFile(out / "khokey_sdk-0.1.0-py3-none-any.whl") as wheel:
+    with zipfile.ZipFile(out / f"khokey_sdk-{VERSION}-py3-none-any.whl") as wheel:
         if [n for n in wheel.namelist() if ".dist-info/" not in n] != ["khokey.py"]:
             raise ValueError("Unexpected wheel contents")
     with zipfile.ZipFile(out / f"KhoKey.Sdk.{VERSION}.nupkg") as nuget:

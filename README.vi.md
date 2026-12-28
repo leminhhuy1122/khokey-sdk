@@ -6,6 +6,15 @@ Tích hợp kích hoạt license, kiểm tra thiết bị và quyền tính năn
 
 Giấy phép [MIT](LICENSE) áp dụng cho SDK và mã mẫu. Dịch vụ KHO KEY có chính sách sử dụng riêng.
 
+## Cài đặt SDK chính thức
+
+| SDK | Lệnh cài đặt |
+| --- | --- |
+| [Node.js / Electron](https://www.npmjs.com/package/khokey-sdk) | `npm install khokey-sdk` |
+| [Python](https://pypi.org/project/khokey-sdk/) | `python -m pip install khokey-sdk` |
+| [C#](https://www.nuget.org/packages/KhoKey.Sdk/) | `dotnet add package KhoKey.Sdk` |
+| [PHP](https://packagist.org/packages/khokey/sdk) | `composer require khokey/sdk` |
+
 ## Chạy thử ngay với Node.js 20 trở lên
 
 Từ thư mục gốc, chạy lệnh sau.
