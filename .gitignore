@@ -1,0 +1,22 @@
+# Publish only reviewed client SDK files and documentation.
+*
+!/.gitignore
+!/README.md
+!/README.vi.md
+!/SECURITY.md
+!/config.example.json
+!/python/
+!/python/khokey.py
+!/python/example.py
+!/dotnet/
+!/dotnet/Example.csproj
+!/dotnet/KhoKey.cs
+!/dotnet/Program.cs
+!/php/
+!/php/KhoKey.php
+!/php/example.php
+!/node/
+!/node/khokey.mjs
+!/node/example.mjs
+!/node/offline-demo.test.mjs
+!/node/electron-main.mjs

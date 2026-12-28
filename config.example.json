@@ -1,0 +1,5 @@
+{
+  "productCode": "YOUR_PRODUCT_CODE",
+  "requireAccountId": false,
+  "requireDomainMatch": false
+}
