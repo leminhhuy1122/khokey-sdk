@@ -4,6 +4,8 @@
 
 Tích hợp kích hoạt license, kiểm tra thiết bị và quyền tính năng vào phần mềm. Kho này chứa mã phía ứng dụng khách. Việc tạo key thực hiện trong trang quản lý.
 
+Với tool cài trên máy không có đăng nhập, chọn `INSTALLATION_BINDING`. Khách chỉ nhập key. Ứng dụng tự lấy mã thiết bị ổn định và lưu mã bản cài. Đặt `requireAccountId` và `requireDomainMatch` thành false cho cấu hình này. Bỏ trường tài khoản và tên miền trong mọi yêu cầu. Nếu dự án yêu cầu, lấy ID từ phiên đăng nhập hoặc tên miền đã xác minh từ cấu hình tin cậy. Không gửi IP webview cục bộ.
+
 Giấy phép [MIT](LICENSE) áp dụng cho SDK và mã mẫu. Dịch vụ KHO KEY có chính sách sử dụng riêng.
 
 ## Ví dụ nâng cấp lên 0.1.1

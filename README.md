@@ -4,6 +4,8 @@
 
 Add license activation, device limits and feature checks to a desktop app, CLI or server. Choose one client below. These examples call the public KHO KEY runtime API. They cannot issue licenses or manage a developer account.
 
+For desktop tools without sign-in, select `INSTALLATION_BINDING`. Show a single License Key input. The app supplies its stable device fingerprint and persisted installation ID. Set `requireAccountId` and `requireDomainMatch` to false for this policy. Omit account and domain on all requests. For projects requiring either, use the signed-in application's account ID or a verified hostname from trusted configuration. Never use a local webview IP.
+
 The [MIT license](LICENSE) covers the SDKs and examples. KHO KEY service terms apply separately.
 
 ## 0.1.1 upgrade example

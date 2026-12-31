@@ -107,10 +107,12 @@ public sealed class KhoKey : IDisposable
         binding = new JsonObject
         {
             ["deviceFingerprint"] = cleanDevice,
-            ["installationId"] = cleanInstallation,
-            ["accountId"] = cleanAccount,
-            ["domain"] = cleanDomain
+            ["installationId"] = cleanInstallation
         };
+        if (cleanAccount is not null && config["requireAccountId"]?.GetValue<bool>() != false)
+            binding["accountId"] = cleanAccount;
+        if (cleanDomain is not null && config["requireDomainMatch"]?.GetValue<bool>() != false)
+            binding["domain"] = cleanDomain;
 
         if (sessionFile is not null)
         {

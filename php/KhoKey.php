@@ -22,12 +22,15 @@ final class KhoKey
             throw new LicenseError('MISSING_BINDING');
         }
         $this->binding = ['deviceFingerprint'=>$device, 'installationId'=>$installation, 'accountId'=>$account, 'domain'=>$domain];
+        $contextBinding = $this->binding;
+        if (($config['requireAccountId'] ?? null) === false || $account === null) unset($this->binding['accountId']);
+        if (($config['requireDomainMatch'] ?? null) === false || $domain === null) unset($this->binding['domain']);
         if ($file === null) return;
         if (!extension_loaded('sodium') || !preg_match('/^[a-f0-9]{64}$/iD', $secretHex ?? '')
             || !(PHP_OS_FAMILY === 'Windows' ? preg_match('~^[A-Za-z]:[\\\\/]~', $file) : str_starts_with($file,'/')))
             throw new LicenseError('INVALID_SESSION_CONFIG');
         $this->secret = hex2bin($secretHex);
-        $this->context = json_encode(['kk-php-v1',self::API,$this->product,$this->binding], JSON_THROW_ON_ERROR);
+        $this->context = json_encode(['kk-php-v1',self::API,$this->product,$contextBinding], JSON_THROW_ON_ERROR);
         if (!is_readable(dirname($file))) throw new LicenseError('SESSION_READ_FAILED');
         if (!file_exists($file)) return;
         $raw = @file_get_contents($file);

@@ -910,8 +910,8 @@ class BindingConfig:
     account_id: str | None = None
     domain: str | None = None
     require_installation_id: bool = False
-    require_account_id: bool = False
-    require_domain_match: bool = False
+    require_account_id: bool | None = None
+    require_domain_match: bool | None = None
 
     def validated(self) -> BindingConfig:
         """Return a normalized, validated BindingConfig or raise KhoKeyConfigError."""
@@ -942,7 +942,7 @@ class BindingConfig:
             raise KhoKeyConfigError("account_id is required by binding configuration.")
 
         dom: str | None = None
-        if self.domain is not None and (not isinstance(self.domain, str) or self.domain.strip()):
+        if self.require_domain_match is not False and self.domain is not None and (not isinstance(self.domain, str) or self.domain.strip()):
             dom = normalize_domain(self.domain)
         if self.require_domain_match and not dom:
             raise KhoKeyConfigError("domain is required by binding configuration.")
@@ -953,8 +953,8 @@ class BindingConfig:
             account_id=acct,
             domain=dom,
             require_installation_id=bool(self.require_installation_id),
-            require_account_id=bool(self.require_account_id),
-            require_domain_match=bool(self.require_domain_match),
+            require_account_id=self.require_account_id,
+            require_domain_match=self.require_domain_match,
         )
 
     def to_payload(self) -> dict[str, str]:
@@ -962,9 +962,9 @@ class BindingConfig:
         payload: dict[str, str] = {"deviceFingerprint": self.device_fingerprint}
         if self.installation_id is not None:
             payload["installationId"] = self.installation_id
-        if self.account_id is not None:
+        if self.require_account_id is not False and self.account_id is not None:
             payload["accountId"] = self.account_id
-        if self.domain is not None:
+        if self.require_domain_match is not False and self.domain is not None:
             payload["domain"] = self.domain
         return payload
 

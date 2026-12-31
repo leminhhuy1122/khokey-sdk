@@ -50,12 +50,14 @@ export class KhoKey {
       || (config.requireAccountId && !nonempty(accountId)) || (config.requireDomainMatch && !nonempty(domain)))
       throw new LicenseError('MISSING_BINDING');
     this.#product = config.productCode;
-    this.#binding = { deviceFingerprint, installationId, accountId, domain };
+    this.#binding = { deviceFingerprint, installationId,
+      accountId: config.requireAccountId === false ? undefined : accountId,
+      domain: config.requireDomainMatch === false ? undefined : domain };
     if (file !== undefined) {
       if (!isAbsolute(file) || !/^[a-f0-9]{64}$/i.test(secretHex)) throw new LicenseError('INVALID_SESSION_CONFIG');
       this.#file = file;
       this.#secret = Buffer.from(secretHex, 'hex');
-      this.#context = Buffer.from(JSON.stringify(['kk-node-v1',api,this.#product,this.#binding]));
+      this.#context = Buffer.from(JSON.stringify(['kk-node-v1',api,this.#product,{ deviceFingerprint, installationId, accountId, domain }]));
       let bytes;
       try { bytes = readFileSync(file); }
       catch (e) {
